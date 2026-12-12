@@ -1,0 +1,30 @@
+// Node smoke tests for the worker without real Google or D1 credentials.
+import assert from 'node:assert/strict';
+import {webcrypto} from 'node:crypto';
+if(!globalThis.crypto)globalThis.crypto=webcrypto;
+const source=await (await import('node:fs/promises')).readFile(new URL('../src/worker.js',import.meta.url),'utf8');
+const {default:worker}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+const origin='https://hanyu-flashcards.silentnova9001.workers.dev';
+const env={GOOGLE_CLIENT_ID:'test-client',GOOGLE_CLIENT_SECRET:'test-secret',ASSETS:{fetch:()=>new Response('asset')}};
+let user={id:'a',email:'a@example.com'},rows=new Map();
+env.DB={prepare(sql){return {bind(...args){return {async first(){if(sql.includes('JOIN users'))return user;if(sql.startsWith('SELECT session_json'))return rows.get(args[0])||null;throw Error(sql);},async run(){if(sql.startsWith('INSERT INTO user_sessions')){if(rows.has(args[0]))return {meta:{changes:0}};rows.set(args[0],{session_json:args[1],revision:1});return {meta:{changes:1}};}if(sql.startsWith('UPDATE user_sessions')){const old=rows.get(args[1]);if(!old||old.revision!==args[2])return {meta:{changes:0}};rows.set(args[1],{session_json:args[0],revision:old.revision+1});return {meta:{changes:1}};}throw Error(sql);}}}}}};
+function call(path,options={}){return worker.fetch(new Request(origin+path,options),env);}
+const cookie='__Host-hanyu_session='+ 'a'.repeat(64);
+const headers={Cookie:cookie,'X-Hanyu-User':'a',Origin:origin,'Content-Type':'application/json'};
+const post=(revision,record={marksByWord:{'sheet:719':'known'}})=>call('/api/progress',{method:'POST',headers,body:JSON.stringify({revision,record})});
+assert.equal((await call('/')).status,200);
+assert.equal((await call('/api/progress')).status,401);
+assert.equal((await call('/api/auth/me')).status,200);
+const login=await call('/api/auth/google');assert.equal(login.status,303);assert.match(login.headers.get('Location'),/code_challenge_method=S256/);assert.match(login.headers.get('Set-Cookie'),/HttpOnly/);
+assert.equal((await call('/api/auth/google/callback?state=invalid&code=x')).status,303);
+assert.equal((await call('/api/progress',{method:'POST',headers:{Cookie:cookie},body:'{}'})).status,403);
+assert.equal((await call('/api/progress',{headers:{Cookie:cookie,'X-Hanyu-User':'b'}})).status,409);
+assert.equal((await post(0)).status,200);
+assert.equal((await post(0)).status,409);
+assert.equal((await post(1)).status,200);
+assert.equal((await post(2,{marksByWord:{x:'invalid'}})).status,400);
+assert.equal((await (await call('/api/progress',{headers})).json()).revision,2);
+user={id:'b',email:'b@example.com'};
+assert.equal((await call('/api/progress',{headers})).status,409);
+assert.deepEqual(await (await call('/api/progress',{headers:{...headers,'X-Hanyu-User':'b'}})).json(),{record:null,revision:0});
+console.log('Worker smoke tests passed (mock D1; no live OAuth).');
