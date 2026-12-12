@@ -122,8 +122,10 @@ body.writing-active{overflow:hidden}
 .floatingSpeaker.draggingSpeaker{cursor:grabbing;box-shadow:0 9px 26px #0c423566;transform:scale(1.06)}
 .floatingSpeaker:focus-visible{outline:3px solid #32af8f;outline-offset:3px}
 @media(prefers-color-scheme:dark){.floatingSpeaker{background:#1c463e;color:#dcfff4;border-color:#468f7d}}
+
+[hidden]{display:none!important} .accountAvatar{width:32px;height:32px;border:0;border-radius:50%;background:#a43db0;color:white;font-weight:700;font-size:12px;flex:none;cursor:pointer} .accountGuest{width:auto;padding:0 8px;border-radius:16px;background:transparent;color:inherit;border:1px solid #a43db0} #accountBar{padding:10px;border:1px solid #a43db0;border-radius:12px} #accountStatus{flex-basis:100%;overflow-wrap:anywhere} #welcome{position:fixed;inset:0;z-index:9999;background:Canvas;color:CanvasText;display:grid;place-items:center;padding:20px} .welcomeBox{text-align:center;max-width:340px;display:grid;gap:14px} .welcomeBox button{padding:12px;border-radius:12px;font:inherit;cursor:pointer} #welcomeGoogle{background:#a43db0;color:white;border:0} #radicalPicture{display:block;max-width:100%;max-height:126px;object-fit:contain;margin:8px auto;border-radius:8px;background:white}
 </style></head>
-<body><main>
+<body><div id="welcome"><div class="welcomeBox"><h1>汉语 Flashcards</h1><p id="welcomeMessage">Đang kiểm tra tài khoản…</p><button id="welcomeGoogle" hidden>Đăng nhập với Google</button><button id="welcomeGuest" hidden>Tiếp tục không đăng nhập</button></div></div><main id="appMain" inert>
 <h1>汉语 Flashcards</h1>
 <div class="shell">
 <div class="top">
@@ -134,7 +136,7 @@ body.writing-active{overflow:hidden}
 <option value="all">Tất cả</option>
 </select>
 
-<button class="toolbarBtn voiceIconBtn" id="femaleVoice" type="button" title="Cài đặt giọng Mandarin và tốc độ" aria-label="Cài đặt giọng Mandarin và tốc độ"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.99l.07.07-1.78 1.78-.07-.07a1.8 1.8 0 0 0-1.99-.36 1.8 1.8 0 0 0-1.08 1.66V21h-2.52v-.93a1.8 1.8 0 0 0-1.08-1.66 1.8 1.8 0 0 0-1.99.36l-.07.07-1.78-1.78.07-.07A1.8 1.8 0 0 0 7.9 15a1.8 1.8 0 0 0-1.66-1.08H5.3v-2.52h.94a1.8 1.8 0 0 0 1.66-1.08 1.8 1.8 0 0 0-.36-1.99l-.07-.07L9.25 6.5l.07.07a1.8 1.8 0 0 0 1.99.36 1.8 1.8 0 0 0 1.08-1.66V4.3h2.52v.94a1.8 1.8 0 0 0 1.08 1.66 1.8 1.8 0 0 0 1.99-.36l.07-.07 1.78 1.78-.07.07a1.8 1.8 0 0 0-.36 1.99 1.8 1.8 0 0 0 1.66 1.08H22v2.52h-.94A1.8 1.8 0 0 0 19.4 15Z" transform="translate(-.65 -.65) scale(1.04)"/></svg></button>
+<button id="accountToggle" class="accountAvatar accountGuest" type="button" aria-label="Tài khoản" aria-expanded="false">Login</button><button class="toolbarBtn voiceIconBtn" id="femaleVoice" type="button" title="Cài đặt giọng Mandarin và tốc độ" aria-label="Cài đặt giọng Mandarin và tốc độ"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z"/><path d="M19.4 15a1.8 1.8 0 0 0 .36 1.99l.07.07-1.78 1.78-.07-.07a1.8 1.8 0 0 0-1.99-.36 1.8 1.8 0 0 0-1.08 1.66V21h-2.52v-.93a1.8 1.8 0 0 0-1.08-1.66 1.8 1.8 0 0 0-1.99.36l-.07.07-1.78-1.78.07-.07A1.8 1.8 0 0 0 7.9 15a1.8 1.8 0 0 0-1.66-1.08H5.3v-2.52h.94a1.8 1.8 0 0 0 1.66-1.08 1.8 1.8 0 0 0-.36-1.99l-.07-.07L9.25 6.5l.07.07a1.8 1.8 0 0 0 1.99.36 1.8 1.8 0 0 0 1.08-1.66V4.3h2.52v.94a1.8 1.8 0 0 0 1.08 1.66 1.8 1.8 0 0 0 1.99-.36l.07-.07 1.78 1.78-.07.07a1.8 1.8 0 0 0-.36 1.99 1.8 1.8 0 0 0 1.66 1.08H22v2.52h-.94A1.8 1.8 0 0 0 19.4 15Z" transform="translate(-.65 -.65) scale(1.04)"/></svg></button>
 </div>
 <button class="toolbarBtn floatingSpeaker" id="audio" type="button" title="Chạm để đọc từ · Kéo để đổi vị trí" aria-label="Đọc từ; có thể kéo để đổi vị trí">🔊</button>
 <div class="groupBar">
@@ -155,7 +157,7 @@ body.writing-active{overflow:hidden}
 <select id="voiceSpeed" class="speed" aria-label="Tốc độ"><option value="0.85">0.85×</option><option value="0.95" selected>0.95×</option><option value="1">1×</option><option value="1.1">1.1×</option></select>
 </div>
 <div class="voiceSettings hide" id="syncSettings"><span id="syncStatus" role="status"></span><button class="orderBtn" id="syncNow" type="button">↻ Sync Now</button></div>
-<div id="accountBar" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;margin:6px 0">
+<div id="accountBar" hidden style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:12px;margin:6px 0">
 <span id="accountStatus" role="status">Đang kiểm tra tài khoản...</span>
 <button class="orderBtn" id="accountLogin" type="button" hidden>Google Sign-in</button>
 <button class="orderBtn" id="accountLogout" type="button" hidden>Đăng xuất</button>
@@ -172,7 +174,7 @@ body.writing-active{overflow:hidden}
 <div class="han" id="han">你好</div>
 <div class="pinyin hide" id="pinyin"></div>
 <div class="pos hide" id="pos"></div>
-<div class="meaning hide" id="meaning"></div>
+<div class="meaning hide" id="meaning"></div><img id="radicalPicture" hidden alt="Hình minh họa bộ thủ">
 <div class="example hide" id="example">
 <div class="exampleLine"><div id="exHan" class="cn"></div><button id="exampleAudio" class="sentenceAudio" aria-label="Nghe câu ví dụ" title="Nghe câu ví dụ">🔊</button></div>
 <div id="exPinyin" class="py hide"></div><div id="exMeaning" class="vn hide"></div>
@@ -270,6 +272,7 @@ function saveJSON(key,value){try{localStorage.setItem(key,JSON.stringify(value))
 async function apiFetch(path,options={}){return fetch(path,{...options,cache:'no-store',credentials:'same-origin',signal:AbortSignal.timeout(12000)});}
 let account=null, accountVerified=false, remoteInitial=null;
 try{const r=await apiFetch('/api/auth/me');if(!r.ok)throw Error('auth unavailable');account=(await r.json()).user;accountVerified=true;if(account)saveJSON(ACCOUNT_HINT,account);else localStorage.removeItem(ACCOUNT_HINT);}catch(e){account=readJSON(ACCOUNT_HINT,null);}
+const ONBOARD='hanyu-onboarding-v25';
 const STORE=account?GUEST_STORE+':user:'+account.id:GUEST_STORE;
 const META=STORE+':cloud';
 let cloudMeta=readJSON(META,{revision:0,base:null});
@@ -370,6 +373,9 @@ function draw(){
  $('pinyin').textContent=w.pinyin;
  $('pos').textContent=w.pos;
  $('meaning').textContent=w.meaning;
+ const pic=$('radicalPicture');const rid=Number(String(w.id).replace('sheet:',''));const showPic=stage>=1&&w.pos==='radical'&&Number.isInteger(rid)&&rid>=500&&rid<=713;
+ if(showPic){const src='/radicals/'+rid+'.png';if(pic.getAttribute('src')!==src)pic.src=src;pic.hidden=false;}else{pic.hidden=true;pic.removeAttribute('src');}
+
  $('exHan').textContent=w.example;
  $('exPinyin').textContent=w.example_pinyin;
  $('exMeaning').textContent=w.example_vi;
@@ -823,7 +829,7 @@ afterNavigation=applyPending;$('syncNow').addEventListener('click',syncVocabular
 
 let progressBusy=false, conflict=null;
 const status=(msg)=>{$('accountStatus').textContent=(account?(account.display_name||account.email)+' · ':'')+msg;};
-function conflictUI(value){conflict=value;$('cloudPull').hidden=!value;$('cloudPush').hidden=!value;}
+function conflictUI(value){if(value){$('accountBar').hidden=false;$('accountToggle').setAttribute('aria-expanded','true');}conflict=value;$('cloudPull').hidden=!value;$('cloudPush').hidden=!value;}
 function currentSnapshot(){return JSON.stringify(record);}
 function saveMeta(revision,base){cloudMeta={revision,base};saveJSON(META,cloudMeta);}
 function useRemote(remote){if(!remote.record)return;saveJSON(STORE,remote.record);saveMeta(remote.revision,JSON.stringify(remote.record));location.reload();}
@@ -843,9 +849,19 @@ async function syncProgress(force=false){
   if(!post.ok)throw Error('save');const saved=await post.json();saveMeta(saved.revision,snapshot);conflictUI(null);status('Đã lưu Cloud');return true;
  }catch(e){status('Chưa lưu Cloud; giữ tiến độ trên máy');return false;}finally{progressBusy=false;}
 }
+const avatar=$('accountToggle');
+function initials(name){const parts=String(name||'').trim().split(/\s+/u).filter(Boolean);return parts.slice(-2).map(x=>Array.from(x)[0]).join('').toUpperCase()||'U';}
+function enterApp(){ $('welcome').hidden=true;$('appMain').removeAttribute('inert'); }
+function rememberChoice(value){saveJSON(ONBOARD,value);}
+$('welcomeGoogle').onclick=()=>{location.href='/api/auth/google';};
+$('welcomeGuest').onclick=()=>{rememberChoice('guest');enterApp();};
+if(account){rememberChoice('google');enterApp();avatar.textContent=initials(account.display_name||account.email);avatar.classList.remove('accountGuest');}
+else if(readJSON(ONBOARD,null)==='guest'){enterApp();}
+else{$('welcomeMessage').textContent=new URLSearchParams(location.search).has('auth_error')?'Đăng nhập chưa thành công. Bạn có thể thử lại hoặc học với tư cách khách.':'Đăng nhập để đồng bộ tiến độ hoặc học với tư cách khách.';$('welcomeGoogle').hidden=false;$('welcomeGuest').hidden=false;}
+avatar.onclick=()=>{if(!account){location.href='/api/auth/google';return;}const bar=$('accountBar');bar.hidden=!bar.hidden;avatar.setAttribute('aria-expanded',String(!bar.hidden));};
 $('accountLogin').hidden=!!account&&accountVerified;$('accountLogout').hidden=!account;$('progressSync').hidden=!account;
 $('accountLogin').onclick=()=>{location.href='/api/auth/google';};
-$('accountLogout').onclick=async()=>{if(!account)return;if(currentSnapshot()!==cloudMeta.base&&!(await syncProgress())&&!confirm('Tiến độ chưa lưu Cloud. Đăng xuất? Bản trên máy vẫn được giữ.'))return;try{const r=await apiFetch('/api/auth/logout',{method:'POST'});if(!r.ok)throw Error('logout');localStorage.removeItem(ACCOUNT_HINT);location.reload();}catch(e){status('Không đăng xuất được; cần Internet');}};
+$('accountLogout').onclick=async()=>{if(!account)return;if(currentSnapshot()!==cloudMeta.base&&!(await syncProgress())&&!confirm('Tiến độ chưa lưu Cloud. Đăng xuất? Bản trên máy vẫn được giữ.'))return;try{const r=await apiFetch('/api/auth/logout',{method:'POST'});if(!r.ok)throw Error('logout');localStorage.removeItem(ACCOUNT_HINT);rememberChoice('guest');location.reload();}catch(e){status('Không đăng xuất được; cần Internet');}};
 $('progressSync').onclick=()=>syncProgress();
 $('cloudPull').onclick=()=>{if(conflict?.record&&confirm('Dùng bản Cloud thay cho tiến độ hiện tại trên máy?')){saveJSON(STORE+':backup',record);useRemote(conflict);}};
 $('cloudPush').onclick=()=>{if(conflict&&confirm('Ghi đè tiến độ Cloud bằng bản trên máy này?'))syncProgress(true);};

@@ -12,3 +12,12 @@ Replace wrangler.jsonc and add public/ and src/ in the existing Git repository. 
 - Voice preferences remain device-local; user_progress, user_settings and review_history tables are reserved for later structured progress, stars, levels and SRS. Current marks are known/missed, not numeric levels.
 - API responses are not cached by the service worker. Google Sheet data remains public. No extra Sheets permissions.
 - Test Google login, logout, two accounts, two devices, conflicts and offline recovery before public rollout. Do not clear site data; keep V1 backup. OAuth testing audience must allow the test accounts.
+
+## V2.5 update
+- First launch offers Google login or guest; guest preference persists locally.
+- Small Login button next to Settings; authenticated users see a purple initials avatar. Account menu includes sign out, cloud sync and conflict choices.
+- Sign out returns to guest after server confirms logout; account and guest progress retain separate storage keys.
+- 214 original radical PNGs extracted from HanNgu_Master_Vocabulary_V6.xlsx, sheet 214 Bo thu, by drawing row (IDs 500–713). Shown only with the meaning, precached by service worker V2.5.
+- No new database schema, OAuth credentials or Worker API changes. Existing V2.4 snapshot sync and guest import conditions remain.
+- Checks: inline JS and service worker syntax; existing mock Worker smoke tests; 214 image IDs verified. Live Google OAuth, browser UI and offline installation not tested.
+- Deploy by copying files into existing repository (keep .git), commit and push. Do not clear local storage. Offline images require a successful online service worker installation first.
